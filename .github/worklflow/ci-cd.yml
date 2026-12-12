@@ -1,0 +1,48 @@
+name: ShopFast CI/CD
+
+on:
+  push:
+    braches: ["main"]
+  pull_requests:
+
+jobs:
+  ci:
+  runs-on: ubuntu-latest
+  steps:
+    - name: Checkout repository
+      uses: actions/Checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+      
+    - name: Install verification dependencies
+      run: pip install requests
+
+    - name: Start stack with Docker Compose
+      env:
+        API_KEY: clave-de-prueba
+        LIMITE_POR_MINUTO: "100"
+      run: docker compose up -d --build
+
+    - name: wait for HTTPS gateway health
+      run: |
+        for i in $(seq 1 30); do
+          if curl -k -sf https://localhost:8443/salud > /dev/null; then
+            echo "API ready on https://localhost:8443"
+            break
+          fi
+          sleep 2
+        done
+    
+    - name: Run contract verification (stage 1-7)
+      run: python verificar_contrato.py --url https://loclahost:8443 --clave clave-de-prueba --hasta 7 --limite 100
+
+    - name: show logs on failure
+      if: failure()
+      run: docker compose logs --tail=100
+
+    - name: Tear down stack
+      if: always()
+      run: docker compose down -v
