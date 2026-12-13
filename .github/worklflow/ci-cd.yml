@@ -46,3 +46,25 @@ jobs:
     - name: Tear down stack
       if: always()
       run: docker compose down -v
+
+    - name: Install Locust
+      run: pip install locust
+
+    - name: Run Locust load test(non-blocking)
+      continue-on-error: true
+      run: |
+        locust -f locustfile.py \
+        --host htpps://localhost:8443 \
+        --headless \
+        -u 10 \
+        -r 2 \
+        -t 20s \
+        -- html reporte_locust.html
+      
+    - name: Upload Locust report artifact
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: locust-report
+        path: reporte_locust.html
+        if-no-files-found: ignore

@@ -13,7 +13,7 @@ Escribe de 2 a 6 líneas por punto. Claro y corto vale más que largo y vago. En
 
 > - Stakeholders (quién y qué necesita):
 > - Stakeholder internos
-> - Los stakeholders interno son los que participaran directamente dentro del proyecto.
+> - Los stakeholders interno son los que participaran directamente dentro del proyecto (ShopFast, Equipo Técnico)
 > + Director del proyecto.
 > + Desarrolladores.
 > + Analistas.
@@ -21,7 +21,7 @@ Escribe de 2 a 6 líneas por punto. Claro y corto vale más que largo y vago. En
 > + Equipo de trabajo.
 >
 > ## Stakeholders Externos
-> - Los stakeholders externos son personas o entidades que no forman parte del equipo pero si tienen un interés o influencia en el proyecto.
+> - Los stakeholders externos son personas o entidades que no forman parte del equipo pero si tienen un interés o influencia en el proyecto (Clientes).
 > - Clientes
 > - Usuarios finales.
 > - Proveedores.
@@ -44,6 +44,13 @@ Escribe de 2 a 6 líneas por punto. Claro y corto vale más que largo y vago. En
 
 ## 1.4 Bloques de construcción (IE9)
 - **C4 nivel 2** (contenedores): dibuja los 4 de tu `docker-compose.yml` y explica en una línea qué hace cada uno
+- modelo, 
+- api: La api es el puente de comunicación que permite direccionar las peticiones de streamlit y enviar estas peticiones al modelo.
+
+- gateway, 
+
+- dashboard, plataforma dashboard que permite realizar las peticiones en tiempo real hacia la api, donde esta se comunica con el modelo y el modelo responde viceversa entregando la informacion correspondiente.
+
 - *(Opcional, puntos extra)* **C4 nivel 3** (componentes de la API):
 
 ## 1.5 Runtime y despliegue (IE17, IE13, IE7)
