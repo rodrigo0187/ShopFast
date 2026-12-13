@@ -24,5 +24,30 @@ def test_recomendaciones_devuelve_10_productos(c):
     j = c.get("/v1/recomendaciones/10", headers=H).json()
     assert len(j["recomendaciones"]) == 10
 
+# retornara 401
+def test_sin_clave(c):
+    assert c.get("/v1/recomendaciones/10").status_code==401
 
-# TODO: tus pruebas aqui
+# retorna 3 productos
+def test_n_3_productos(c):
+    j= c.get("/v1/recomendaciones/10?n=3", headers=H).json()
+    assert len(j["recomendaciones"])==3
+
+# retorna 404
+def test_producto_inexistente(c):
+    resp= c.get("/v1/productos/99999999/similares", params={"n":5} ,headers=H)
+    assert resp.status_code== 404
+
+# interaccion invalida(422)
+def interaccion_invalida(c):
+    resp= c.post("/v1/interacciones", json={"usuario_id": 10}, headers=H)
+    assert resp.status_code==422
+
+# el test usuario nuevo recibe lo mas vendido (200)
+def test_usuario_nuevo(c):
+    resp= c.get("/v1/recomendaciones/99999999", headers=H)
+    assert resp.status_code==200
+    j = resp.json()
+    assert len(j["recomendaciones"]) > 0
+
+

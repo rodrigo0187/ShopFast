@@ -33,17 +33,14 @@ Escribe de 2 a 6 líneas por punto. Claro y corto vale más que largo y vago. En
 - ¿Por qué tu solución responde al objetivo del negocio?
 
 ## 1.2 Contexto y alcance (IE9, IE21)
-*(Aquí va tu API REST: lista las 5 rutas y para qué sirve cada una.)*
 - **Diagrama C4 nivel 1** (usuarios y sistemas externos):
 - Interfaces externas y flujo general de datos:
-
 - Modelo C1 Contexto
 - ![alt text](img_plan_informe/imgC1.png)
 - Explicación C1:
 - Los usuarios/clientes interactúan con el sitio web ShopFast (catalogo de productos electrónicos), que envia peticiones al sistema de recomendaciones(Nucleo de la solución) para obtener recomendaciones. Consultar productos similares y registrar interacciones.
 - Por otro lado los desarrolladores, analistas y QA, interactúan con el sistema para operar, revisar resultados y verificar su comportamiento.
 - Finalmente como sistema externo se integra GitHub/ Github Actions para ejecutar de forma automatizada las pruebas de contrato y carga(CI), sirviendo como base para la integración continua y el despliegue continuo.
-
 
 ## 1.3 Estrategia de solución (IE11, IE2)
 - Arquitectura elegida y por qué:
@@ -59,14 +56,18 @@ Escribe de 2 a 6 líneas por punto. Claro y corto vale más que largo y vago. En
 - Flujo interno del núcleo, el gateway termina en TLS y envia la peticion o trafico de red interna a la API (FastApi 8000) donde se valida la clave, el limite de 100 solicitudes por minuto y se orquestan las operaciones. por otra parte la API invoca al **Modelo de recomendación** para calcular las recomendaciones, productos similiras o registrar interacciones.
 visualización y operación, el dashboard (streamlit 8501), consulta los datos a la API por red interna y es utilizada vía HTTP por operadores, analistas o desarrolladores y QA, para revisar el estado y los resultados del sistema(Métricas).
 
-
-- *(Opcional, puntos extra)* **C4 nivel 3** (componentes de la API):
-
-
 ## 1.5 Runtime y despliegue (IE17, IE13, IE7)
 - Qué pasa, paso a paso, cuando un cliente pide recomendaciones:
+- El sistema arroja las 10 recomendaciones con el producto que mas le gusta respecto que son celulares, este se realizo con un número de usuarios igual a 3.
+- donde se realizo 1 solictud, con una tasa de error del 0.0%, percentil_95 149.3 y respaldos usados 0 todo con una latencia de respuesta del 149.3 ms.
+
 - Cómo se balancea y qué pasa si una réplica se cae:
 - Pipeline CI/CD: qué hace cada etapa:
+- evidencias (verificar contrato)
+- ![alt text](img_plan_informe/ver_contrato_8443.png)
+
+
+
 
 ## 1.6 Recursos y conceptos clave (IE4, IE9, IE15)
 - ¿Por qué CPU y no GPU para este modelo?

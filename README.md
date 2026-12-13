@@ -26,3 +26,40 @@ pytest pruebas/test_modelo.py -q
 Debe decir `10 passed`.
 
 Los datos son **inventados** y las métricas son **optimistas**: no representan a clientes reales.
+
+## Docker Compose 
+- desde la terminal ejecuta el siguiente comando
+```
+docker compose up -d -build
+```
+
+## Comprobar el estado del contenedor
+```
+docker compose ps
+```
+## Obtener reporte Locust
+- desde la terminal lanzar lo siguiente
+- -u cantidad de usuarios, r razon por segundo, -t duración total de la prueba
+
+locust -f locustfile.py --host https://localhost:8443 -u 10 -r 5 -t 30s --html locust_reporte.html
+
+
+## Verificar Contrato 
+- desde tu terminal ejecuta la siguiente linea de comando
+- python -m verificar_contrato.py --url https://localhost:8443 --clave clave-de-prueba --hatas 7 --limit 100
+
+## Acceder al dashboard
+- ejecuta lo siguiente en tu nevagador
+```
+https://localhost:8501
+```
+## Acceder a docs (swagger)
+```
+http://localhost:8443/docs
+```
+
+## Comprobar si el puerto esta abierto
+```
+curl -i http://localhost:8501_stcore/health
+```
+## 
