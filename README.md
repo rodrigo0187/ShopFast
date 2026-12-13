@@ -39,14 +39,14 @@ docker compose ps
 ```
 ## Obtener reporte Locust
 - desde la terminal lanzar lo siguiente
-- -u cantidad de usuarios, r razon por segundo, -t duración total de la prueba
+- -u cantidad de usuarios, -r razon por segundo, -t duración total de la prueba
 
 locust -f locustfile.py --host https://localhost:8443 -u 10 -r 5 -t 30s --html locust_reporte.html
 
 
 ## Verificar Contrato 
 - desde tu terminal ejecuta la siguiente linea de comando
-- python -m verificar_contrato.py --url https://localhost:8443 --clave clave-de-prueba --hatas 7 --limit 100
+- python -m verificar_contrato.py --url https://localhost:8443 --clave clave-de-prueba --hasta 7 --limit 100
 
 ## Acceder al dashboard
 - ejecuta lo siguiente en tu nevagador
@@ -62,7 +62,7 @@ http://localhost:8443/docs
 ```
 curl -i http://localhost:8501_stcore/health
 ```
-## Generar el pytest sin ruido de warnings
+## Generar el pytest
 - desde la terminal ejecuta la siguiente linea de comando
 ```
 pytest pruebas -q
@@ -72,7 +72,7 @@ pytest pruebas -q
 pytest pruebas -q --junitxml=pytest-report.xml 
 ```
 
-## Generar más de una replica o instancia y luego verificar esa nueva instancia
+## Generar más de una réplica o instancia y luego verificar esa nueva instancia
 ```
 docker compose up -d --scale modelo=2 --scale api=2
 docker stats --no-stream
@@ -81,7 +81,7 @@ docker stats --no-stream
 ```
 docker compose ps
 ```
-## revisar el tráfico si estan llegando ambas replicas 
+## revisar el tráfico si estan llegando ambas réplicas 
 ```
 docker compose logs --tail=30 api modelo
 ```
