@@ -62,4 +62,26 @@ http://localhost:8443/docs
 ```
 curl -i http://localhost:8501_stcore/health
 ```
-## 
+## Generar el pytest sin ruido de warnings
+- desde la terminal ejecuta la siguiente linea de comando
+```
+pytest pruebas -q
+```
+## Generar reporte.xml en la carpeta actual 
+```
+pytest pruebas -q --junitxml=pytest-report.xml 
+```
+
+## Generar más de una replica o instancia y luego verificar esa nueva instancia
+```
+docker compose up -d --scale modelo=2 --scale api=2
+docker stats --no-stream
+```
+## verificar nueva instancia
+```
+docker compose ps
+```
+## revisar el tráfico si estan llegando ambas replicas 
+```
+docker compose logs --tail=30 api modelo
+```
