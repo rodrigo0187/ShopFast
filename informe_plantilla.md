@@ -37,6 +37,21 @@ Escribe de 2 a 6 líneas por punto. Claro y corto vale más que largo y vago. En
 - **Diagrama C4 nivel 1** (usuarios y sistemas externos):
 - Interfaces externas y flujo general de datos:
 
+- Modelo C1 Contexto
+![alt text](img_plan_informe/imgC1.png)
+- Explicación C1:
+- Los usuarios/clientes interactúan con el sitio web ShopFast (catalogo de productos electrónicos), que envia peticiones al sistema de recomendaciones(Nucleo de la solución) para obtener recomendaciones. Consultar productos similares y registrar interacciones.
+- Por otro lado los desarrolladores, analistas y QA, interactúan con el sistema para operar, revisar resultados y verificar su comportamiento.
+- Finalmente como sistema externo se integra GitHub/ Github Actions para ejecutar de forma automatizada las pruebas de contrato y carga(CI), sirviendo como base para la integración continua y el despliegue continuo.
+
+- Modelo C2 Contenedores
+- ![alt text](img_plan_informe/imgC2.png)
+-Explicación C2:
+- Entradas externas y CI, el sitio web (externo) envia peticiones al Gateway (Nginx 8443) mediante HTTPS incluyendo la cabecera X-API-Key. Simultaneamente GitHub Actions envia peticiones HTTPS automatizadas hacia el mismo Gateway durente el CI para ejecutar las pruebas de contrato y Locust.
+- Flujo interno del núcleo, el gateway termina en TLS y envia la peticion o trafico de red interna a la API (FastApi 8000) donde se valida la clave, el limite de 100 solicitudes por minuto y se orquestan las operaciones. por otra parte la API invoca al **Modelo de recomendación** para calcular las recomendaciones, productos similiras o registrar interacciones.
+visualización y operación, el dashboard (streamlit 8501), consulta los datos a la API por red interna y es utilizada vía HTTP por operadores, analistas o desarrolladores y QA, para revisar el estado y los resultados del sistema(Métricas).
+
+
 ## 1.3 Estrategia de solución (IE11, IE2)
 - Arquitectura elegida y por qué:
 - Alternativas que descartaste (mínimo 1) y por qué:
@@ -44,14 +59,11 @@ Escribe de 2 a 6 líneas por punto. Claro y corto vale más que largo y vago. En
 
 ## 1.4 Bloques de construcción (IE9)
 - **C4 nivel 2** (contenedores): dibuja los 4 de tu `docker-compose.yml` y explica en una línea qué hace cada uno
-- modelo, 
-- api: La api es el puente de comunicación que permite direccionar las peticiones de streamlit y enviar estas peticiones al modelo.
 
-- gateway, 
 
-- dashboard, plataforma dashboard que permite realizar las peticiones en tiempo real hacia la api, donde esta se comunica con el modelo y el modelo responde viceversa entregando la informacion correspondiente.
 
 - *(Opcional, puntos extra)* **C4 nivel 3** (componentes de la API):
+
 
 ## 1.5 Runtime y despliegue (IE17, IE13, IE7)
 - Qué pasa, paso a paso, cuando un cliente pide recomendaciones:
