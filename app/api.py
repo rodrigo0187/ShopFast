@@ -92,6 +92,16 @@ def crear_app(backend, api_key, limite_por_minuto=100):
     def salud():
         return {"estado": "ok", "backend": backend.nombre}
 
+
+    # ping
+    @app.get("/ping",tags=["operacion"])
+    def ping():
+        if backend.nombre== "local" and getattr(backend, "m", None) is None:
+            raise HTTPException(status_code=502, detail="Modelo no cargado")
+        return {"estado": "ok", "backend": backend.nombre}
+
+        
+
     # ================= ETAPA 2: seguridad (clave de API)  -> TU TRABAJO =================
     # Autenticar
     def autenticar(request: Request, ):

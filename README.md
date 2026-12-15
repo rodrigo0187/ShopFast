@@ -38,11 +38,12 @@ docker compose up -d -build
 docker compose ps
 ```
 ## Obtener reporte Locust
-- desde la terminal lanzar lo siguiente
+- desde la terminal lanzar lo siguiente, debes estar situado en el entorno virtual
 - -u cantidad de usuarios, -r razon por segundo, -t duración total de la prueba
-
-locust -f locustfile.py --host https://localhost:8443 -u 10 -r 5 -t 30s --html locust_reporte.html
-
+```
+source .venv/bin/activate
+locust -f locustfile.py --host https://localhost:8443 --headless -u 10 -r 5 -t 30s --html locust_reporte.html
+```
 
 ## Verificar Contrato 
 - desde tu terminal ejecuta la siguiente linea de comando
@@ -65,7 +66,7 @@ curl -i http://localhost:8501_stcore/health
 ## Generar el pytest
 - desde la terminal ejecuta la siguiente linea de comando
 ```
-pytest pruebas -q
+pytest
 ```
 ## Generar reporte.xml en la carpeta actual 
 ```
@@ -84,4 +85,17 @@ docker compose ps
 ## revisar el tráfico si estan llegando ambas réplicas 
 ```
 docker compose logs --tail=30 api modelo
+
 ```
+## Ping
+```
+http://localhost:8080/ping
+```
+
+## Invocations
+- desde la terminal ejecutar lo siguiente
+
+```
+docker compose exec api python -c "import requests; r = requests.post('http://modelo:8080/invocations', json={'usuario_id': 10, 'n': 5}, timeout=5); print(r.status_code, r.text)"
+```
+

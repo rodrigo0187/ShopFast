@@ -1,16 +1,12 @@
-# TU TRABAJO (Hito 4): completar este archivo para levantar TODO con un solo comando:   docker compose up --build
-#
-#   Cliente --https:8443--> gateway (nginx, TLS) --> api --> modelo
-#   Dashboard (:8501) --> api
-#
-# El servicio "modelo" ya esta listo (es el contrato SageMaker). Completa "api", "gateway" y "dashboard".
 services:
   modelo:
     build: { context: ., dockerfile: Dockerfile.modelo }
     healthcheck:
       test: [ "CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8080/ping')" ]
       interval: 10s
+      timeout: 5s
       retries: 5
+      start_period: 15s
     deploy: { resources: { limits: { cpus: "1.0", memory: 1g } } }
 
   api:
@@ -20,20 +16,33 @@ services:
       MODELO_URL: http://modelo:8080
       API_KEY: ${API_KEY:-clave-de-prueba}
       LIMITE_POR_MINUTO: ${LIMITE_POR_MINUTO:-100}
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/salud')" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     depends_on:
       modelo:
         condition: service_healthy
 
   gateway:
     build: { context: ./gateway }
-    environment: { HTTPS_PUBLICO: "8443" }
-    ports: [ "8443:443", "8080:80" ]
-    depends_on: [ api ]
+    environment:
+      HTTPS_PUBLICO: "8443"
+    ports:
+      - "8443:443"
+    depends_on:
+      api:
+        condition: service_healthy
 
   dashboard:
     build: { context: ., dockerfile: Dockerfile.dashboard }
     environment:
       API_URL: http://api:8000
       API_KEY: ${API_KEY:-clave-de-prueba}
-    ports: [ "8501:8501" ]
-    depends_on: [ api ]
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy

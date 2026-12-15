@@ -10,7 +10,7 @@ import urllib3
 
 urllib3.disable_warnings()
 res, ETAPAS = [], {1: "Salud y documentacion", 2: "Seguridad", 3: "Recomendaciones", 4: "Productos similares",
-                   5: "Interacciones", 6: "Metricas", 7: "Limite de solicitudes"}
+                   5: "Interacciones", 6: "Metricas", 7: "Limite de solicitudes", 8:"Ping"}
 
 
 def ok(nombre, cond, det=""):
@@ -25,8 +25,8 @@ def etapa(n):
 ap = argparse.ArgumentParser()
 ap.add_argument("--url", required=True)
 ap.add_argument("--clave", required=True)
-ap.add_argument("--hasta", type=int, default=7)
-ap.add_argument("--limite", type=int, default=0, help="limite por minuto configurado (activa la etapa 7)")
+ap.add_argument("--hasta", type=int, default=8)
+ap.add_argument("--limite", type=int, default=0, help="limite por minuto configurado (activa la etapa 8)")
 a = ap.parse_args()
 u, h = a.url.rstrip("/"), {"X-API-Key": a.clave}
 S = lambda m, p, **k: requests.request(m, u + p, timeout=30, verify=False, **k)  # noqa: E731
@@ -89,5 +89,11 @@ if a.hasta >= 7 and a.limite:
     ok(f"tras {a.limite} solicitudes -> 429", 429 in [S("GET", "/v1/recomendaciones/1", headers=h).status_code for _ in range(a.limite + 5)])
 elif a.hasta >= 7:
     print("\nEtapa 7 omitida: agrega --limite 100 (el valor de LIMITE_POR_MINUTO) para probar el 429.")
+print(f"\n{sum(res)} de {len(res)} comprobaciones correctas.")
+# get_ping
+if a.hasta >= 8:
+    etapa(8)
+    r= S("GET", "/ping")
+    ok("Get /ping response 200", r.status_code==200, r.status_code)
 print(f"\n{sum(res)} de {len(res)} comprobaciones correctas.")
 sys.exit(0 if all(res) else 1)

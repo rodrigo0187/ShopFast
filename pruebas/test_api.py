@@ -5,6 +5,7 @@ Ya hay 2 de ejemplo. Escribe AL MENOS 5 mas (una por cada cosa que tu API promet
 Copia el patron de las de ejemplo; cada nombre de funcion debe decir que caso cubre."""
 import pytest
 from fastapi.testclient import TestClient
+import warnings
 
 from app.api import BackendLocal, crear_app
 
@@ -49,5 +50,4 @@ def test_usuario_nuevo(c):
     assert resp.status_code==200
     j = resp.json()
     assert len(j["recomendaciones"]) > 0
-
 
