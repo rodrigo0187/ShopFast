@@ -48,7 +48,7 @@ Escribe de 2 a 6 líneas por punto. Claro y corto vale más que largo y vago. En
 
 
 ## Hito 3 verificación contrato y de docs(IE21, IL3.3)
-- ![alt text](img_plan_informe/ver_contrato_8443.png)
+- ![alt text](img_plan_informe/contrato.png)
 
 ## Docs(Swagger)
 - ![alt text](img_plan_informe/swagger_docs.png)
@@ -135,11 +135,42 @@ visualización y operación, el dashboard (streamlit 8501), consulta los datos a
 - Justificación, el modelo de recomendación y la cantidad de volumen de carga que se otorgo de 10 usuarios simultaneos evaluados, ya entregan respuestas por debajo de 500 ms, ejecutar en CPU reduce el costo computacional y la complejidad de integrar una GPU, ya que mantiene la portabilidad en contenedores y permite escalar horizontalmente.
 
 - Requisitos de calidad y cómo los mediste (latencia, disponibilidad, seguridad):
-| Atributo de calidad | Criterio / umbral | Método y evidencia de medición |
-|---|---|---|
-| **Latencia** | Respuesta promedio y `p95` por debajo de `500 ms` | Pruebas de carga con Locust (`1`, `5` y `10` usuarios simultáneos con `1` y `2` réplicas): latencia promedio entre `11.9 ms` y `118.3 ms`, y `p95` entre `90.5 ms` y `118.3 ms` en todos los casos. |
-| **Disponibilidad** | `0.0 %` de error en los escenarios probados y continuidad ante caída de una réplica | Tasa de error del `0.0 %` en las ejecuciones de Locust y verificación de *endpoints* (`/salud` y *dashboard*); con `2` réplicas, el balanceo redirige el tráfico hacia la réplica sana si una instancia falla. |
-| **Seguridad** | Acceso autenticado, canal cifrado y control de ritmo de peticiones | Verificación de contrato (`verificar_contrato.py`) con `X-API-Key`, acceso externo por HTTPS (`8443`) vía Nginx y configuración de `LIMITE_POR_MINUTO` (`100`) para frenar ráfagas hacia el *backend*. |
+## Atributos de calidad
+
+### 1. Latencia
+- **Criterio:** Respuesta promedio y `p95` por debajo de `500 ms`.
+- **Método de medición:** Pruebas de carga con Locust.
+- **Escenarios evaluados:**
+  - Usuarios simultáneos: `1`, `5` y `10`.
+  - Réplicas: `1` y `2`.
+- **Resultados:**
+  - Latencia promedio: entre `11.9 ms` y `118.3 ms`.
+  - Latencia `p95`: entre `90.5 ms` y `118.3 ms`.
+
+---
+
+### 2. Disponibilidad
+- **Criterio:** `0.0 %` de errores en los escenarios probados y continuidad ante la caída de una réplica.
+- **Método de medición:**
+  - Ejecuciones de Locust.
+  - Verificación de los *endpoints* `/salud` y *dashboard*.
+- **Resultados:**
+  - Tasa de error: `0.0 %`.
+  - Con `2` réplicas, el balanceador redirige el tráfico hacia la instancia sana cuando una réplica falla.
+
+---
+
+### 3. Seguridad
+- **Criterio:** Acceso autenticado, canal cifrado y control del ritmo de peticiones.
+- **Método de medición:**
+  - Verificación de contrato mediante `verificar_contrato.py`.
+  - Validación de autenticación con `X-API-Key`.
+  - Verificación de acceso externo mediante HTTPS (`8443`) a través de Nginx.
+- **Resultados:**
+  - Autenticación mediante API Key.
+  - Comunicación cifrada mediante HTTPS.
+  - Configuración de `LIMITE_POR_MINUTO` en `100` peticiones para controlar las ráfagas hacia el *backend*.
+
 
 ## 1.8 Integración y resultados (IE19, IE21)
 - Cómo se desplegaría el modelo en SageMaker (`/ping`, `/invocations`):
@@ -153,20 +184,5 @@ visualización y operación, el dashboard (streamlit 8501), consulta los datos a
 
 - Seguridad en tránsito y acceso: el tráfico externo se cifra mediante TLS en el gateway, mientras las rutas protegidas de api exigen autenticación por X-API-Key y aplican control de tasa (LIMITE_POR_MINUTO) con manejo controlado de errores (401, 404, 422, 429, 502 y respaldo).
 
-
-
-
-## 1.9 Riesgos y referencias (IE23)
 ## Pytest
 -![alt text](img_plan_informe/pytest.png)
-
-
-| Riesgo | Probabilidad | Impacto | Mitigación |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
-
-Limitaciones honestas (datos inventados, métricas optimistas, qué **no** pudiste probar):
-
-Referencias (APA):
