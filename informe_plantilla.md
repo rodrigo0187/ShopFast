@@ -1,6 +1,6 @@
 # Informe técnico · ShopFast
 
-Integrantes: Rodrigo Aedo, Martina López   Fecha: 
+Integrantes: Rodrigo Aedo, Martina López   Fecha: 15-12-26
 
 Escribe de 2 a 6 líneas por punto. Claro y corto vale más que largo y vago. Entre paréntesis está el indicador que se evalúa.
 
@@ -68,11 +68,6 @@ Escribe de 2 a 6 líneas por punto. Claro y corto vale más que largo y vago. En
 
 ---
 
-## 1.3 Estrategia de solución (IE11, IE2)
-- Arquitectura elegida y por qué:
-- Alternativas que descartaste (mínimo 1) y por qué:
-- Principios de diseño aplicados (escalabilidad, flexibilidad, seguridad, observabilidad, confiabilidad):
-
 ## 1.4 Bloques de construcción (IE9)
 - **C4 nivel 2** (contenedores): dibuja los 4 de tu `docker-compose.yml` y explica en una línea qué hace cada uno
 - Modelo C2 Contenedores
@@ -134,7 +129,6 @@ visualización y operación, el dashboard (streamlit 8501), consulta los datos a
 - Tres decisiones clave y su justificación:
 - Justificación, el modelo de recomendación y la cantidad de volumen de carga que se otorgo de 10 usuarios simultaneos evaluados, ya entregan respuestas por debajo de 500 ms, ejecutar en CPU reduce el costo computacional y la complejidad de integrar una GPU, ya que mantiene la portabilidad en contenedores y permite escalar horizontalmente.
 
-- Requisitos de calidad y cómo los mediste (latencia, disponibilidad, seguridad):
 ## Atributos de calidad
 
 ### 1. Latencia
